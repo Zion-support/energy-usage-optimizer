@@ -1,0 +1,24 @@
+name: Energy optimizer localization QA
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  localized-energy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify localized pages and numerical parity
+        run: |
+          node scripts/render.mjs --check
+          node --test tests/numerical.test.mjs
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.61.1
+          npx playwright install --with-deps chromium
+      - name: Check keyboard flows in five languages at two viewport widths
+        run: node tests/browser.mjs
