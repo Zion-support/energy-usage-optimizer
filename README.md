@@ -1,16 +1,16 @@
 # Energy Usage Optimizer
 
-AI that cuts facility energy spend by analyzing usage patterns and recommending actions.
+An illustrative calculator for facility and data center energy use. It runs entirely in the browser, with no meter, billing-account connection, data submission or live grid feed. Results are not a quote or measurement. The original model uses a 12%, 9% and 4% split of the monthly energy bill, and a fixed assumed 25% reduction in kWh at 0.4 kg CO₂ per kWh. The calculator retains USD model amounts; language changes only the displayed number format. A dash is shown when a rate or percentage cannot be computed from zero.
 
-**Live app:** https://ziontechgroup.com/energy-usage-optimizer/
+- [English](https://ziontechgroup.com/energy-usage-optimizer/)
+- [Português (Brasil)](https://ziontechgroup.com/energy-usage-optimizer/index-pt-br.html)
+- [Español](https://ziontechgroup.com/energy-usage-optimizer/index-es.html)
+- [Français](https://ziontechgroup.com/energy-usage-optimizer/index-fr.html)
+- [Deutsch](https://ziontechgroup.com/energy-usage-optimizer/index-de.html)
 
-## Features
-- Consumption pattern analysis
-- Peak-load shifting recommendations
-- Carbon footprint reporting
+Part of the [Zion App Network](https://ziontechgroup.com/apps/). Related tools: [Energy Sentinel](https://ziontechgroup.com/zion-ai-energy-sentinel/) and [Green Cloud Picker](https://ziontechgroup.com/green-cloud-picker/).
 
-## Zion App Network
-Part of the [Zion App Network](https://ziontechgroup.com/apps/).
-Related: [Energy Sentinel](https://github.com/Zion-support/zion-ai-energy-sentinel) · [Energy Optimizer](https://github.com/Zion-support/zion-ai-energy-optimizer) · [Green Cloud Picker](https://github.com/Zion-support/green-cloud-picker) · [Cost Optimizer](https://github.com/Zion-support/zion-ai-cost-optimizer)
+## Development
+Edit `locales.json` and run `node scripts/render.mjs`; use `--check` to verify committed pages. Run `node --test tests/numerical.test.mjs` for the numerical model check. CI also runs both viewports in five languages with local Chromium fixtures.
 
 © 2026 Zion Tech Group

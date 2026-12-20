@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {copy,languages,basename,home,greenHome} from '../scripts/render.mjs';
+const {chromium}=createRequire(import.meta.url)('playwright');
+const langs=Object.keys(languages);
+const mime=new Map([['energy.css','text/css'],['energy.mjs','text/javascript']]);
+for(const l of langs) mime.set(basename(l)||'index.html','text/html');
+const assets=new Map([...mime].map(([p,type])=>[p,{type,body:readFileSync(new URL('../'+p,import.meta.url),'utf8')}]));
+const old=['https://ziontechgroup.com/apps/','https://github.com/Zion-support/energy-usage-optimizer','https://ziontechgroup.com/zion-ai-energy-sentinel/'];
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
+try{
+  for(const width of [360,1280]) for(const [i,lang] of langs.entries()){
+    const p=await browser.newPage({viewport:{width,height:720}}), x=copy[lang], next=langs[(i+1)%langs.length];
+    const errors=[], requests=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    await p.route('**/*',route=>{
+      const req=route.request(),url=req.url();
+      requests.push([req.method(),url]);
+      const foreign=langs.find(l=>url===greenHome+basename(l));
+      if(foreign&&req.method()==='GET')return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+foreign+'"><main><h1>Green Cloud Picker fixture</h1></main></html>'});
+      const asset=url.startsWith(home)&&assets.get(url.slice(home.length)||'index.html');
+      if(!asset||req.method()!=='GET')return route.abort();
+      return route.fulfill({contentType:asset.type+';charset=utf-8',body:asset.body});
+    });
+    try{
+      const url=home+basename(lang), target=home+basename(next)+'#energy-title';
+      const res=await p.goto(url);
+      assert.equal(res.status(),200);
+      assert.equal(await p.locator('html').getAttribute('lang'),lang);
+      assert.equal(await p.title(),x.title+' | Zion Tech Group');
+      assert.equal(await p.locator('meta[name=description]').getAttribute('content'),x.description);
+      assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),url);
+      assert.equal(await p.locator('head link[hreflang]').count(),6);
+      assert.equal(await p.locator('nav').getAttribute('aria-label'),x.languages);
+      assert.equal(await p.locator('nav [aria-current=page]').getAttribute('lang'),lang);
+      assert.equal(await p.getByRole('spinbutton',{name:x.bill,exact:true}).inputValue(),'20000');
+      assert.equal(await p.getByRole('spinbutton',{name:x.energy,exact:true}).inputValue(),'150000');
+      assert.equal(await p.locator('#model-note').innerText(),x.note);
+      assert.equal(await p.locator('form').count(),0);
+      assert.equal(await p.getByRole('status').innerText(),'');
+      await p.getByRole('spinbutton',{name:x.energy,exact:true}).press('Tab');
+      assert.equal(await p.locator(':focus').innerText(),x.analyze);
+      assert.equal(await p.locator(':focus').evaluate(n=>getComputedStyle(n).outlineStyle),'solid');
+      await p.keyboard.press('Enter');
+      const result=key=>p.locator('[data-result='+key+']').innerText();
+      const money=(value,digits=0)=>new Intl.NumberFormat(lang,{style:'currency',currency:'USD',currencyDisplay:'code',minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
+      const total=(value,percent)=>x.month.replace('{value}',money(value))+' ('+new Intl.NumberFormat(lang,{style:'percent'}).format(percent)+')';
+      assert.equal(await result('rate'),money(.133,3)+'/kWh');
+      assert.equal(await result('total'),total(5000,.25));
+      assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','15'));
+      await p.locator('#b').fill('1234');
+      await p.locator('#k').fill('5678');
+      await p.getByRole('button',{name:x.analyze}).press('Space');
+      assert.equal(await result('rate'),money(.217,3)+'/kWh');
+      assert.equal(await result('total'),total(308,.25));
+      assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','1'));
+      await p.locator('#b').fill('');
+      await p.locator('#k').fill('0');
+      await p.getByRole('button',{name:x.analyze}).press('Enter');
+      assert.equal(await result('rate'),'—');
+      assert.equal(await p.locator('#zero-note').innerText(),x.missing);
+      assert.equal(await p.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
+      assert.deepEqual(await p.locator('footer a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[...old,greenHome+basename(lang)]);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&url.startsWith(home)));
+      const languageNav=p.locator('nav a[hreflang="'+next+'"]');
+      await Promise.all([p.waitForURL(target),languageNav.press('Enter')]);
+      assert.equal(await p.locator('html').getAttribute('lang'),next);
+      assert.equal(await p.locator(':focus').getAttribute('id'),'energy-title');
+      await p.locator('footer a').nth(2).press('Tab');
+      const green=greenHome+basename(next);
+      assert.equal(await p.locator(':focus').getAttribute('href'),green);
+      await Promise.all([p.waitForURL(green),p.keyboard.press('Enter')]);
+      assert.equal(await p.locator('html').getAttribute('lang'),next);
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===green)));
+      assert.deepEqual(errors,[]);
+      console.log(lang,width,'ok, same-language Green destination',next);
+    }finally{await p.close();}
+  }
+}finally{await browser.close();}
