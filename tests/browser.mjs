@@ -7,7 +7,15 @@ const langs=Object.keys(languages);
 const mime=new Map([['energy.css','text/css'],['energy.mjs','text/javascript']]);
 for(const l of langs) mime.set(basename(l)||'index.html','text/html');
 const assets=new Map([...mime].map(([p,type])=>[p,{type,body:readFileSync(new URL('../'+p,import.meta.url),'utf8')}]));
-const old=['https://ziontechgroup.com/apps/','https://github.com/Zion-support/energy-usage-optimizer','https://ziontechgroup.com/zion-ai-energy-sentinel/'];
+// Expected public paths are independent of the renderer.
+const network=new Map([
+  ['en','https://ziontechgroup.com/apps/'],
+  ['pt-BR','https://ziontechgroup.com/zion-app-network/home-pt.html'],
+  ['es','https://ziontechgroup.com/zion-app-network/home-es.html'],
+  ['fr','https://ziontechgroup.com/zion-app-network/home-fr.html'],
+  ['de','https://ziontechgroup.com/zion-app-network/home-de.html'],
+]);
+const related=['https://github.com/Zion-support/energy-usage-optimizer','https://ziontechgroup.com/zion-ai-energy-sentinel/'];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
 try{
   for(const width of [360,1280]) for(const [i,lang] of langs.entries()){
@@ -17,6 +25,8 @@ try{
     await p.route('**/*',route=>{
       const req=route.request(),url=req.url();
       requests.push([req.method(),url]);
+      const networkLang=langs.find(l=>url===network.get(l));
+      if(networkLang&&req.method()==='GET')return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+networkLang+'"><main><h1>Zion App Network fixture</h1></main></html>'});
       const foreign=langs.find(l=>url===greenHome+basename(l));
       if(foreign&&req.method()==='GET')return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+foreign+'"><main><h1>Green Cloud Picker fixture</h1></main></html>'});
       const asset=url.startsWith(home)&&assets.get(url.slice(home.length)||'index.html');
@@ -61,8 +71,15 @@ try{
       assert.equal(await result('rate'),'—');
       assert.equal(await p.locator('#zero-note').innerText(),x.missing);
       assert.equal(await p.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
-      assert.deepEqual(await p.locator('footer a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[...old,greenHome+basename(lang)]);
+      assert.deepEqual(await p.locator('footer a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[network.get(lang),...related,greenHome+basename(lang)]);
       assert.ok(requests.every(([method,url])=>method==='GET'&&url.startsWith(home)));
+      const networkTarget=network.get(lang);
+      assert.equal(await p.locator('footer a').first().getAttribute('hreflang'),lang==='en'?null:lang);
+      await p.getByRole('button',{name:x.analyze}).press('Tab');
+      assert.equal(await p.locator(':focus').getAttribute('href'),networkTarget);
+      await Promise.all([p.waitForURL(networkTarget),p.keyboard.press('Enter')]);
+      assert.equal(await p.locator('html').getAttribute('lang'),lang);
+      await p.goto(url);
       const languageNav=p.locator('nav a[hreflang="'+next+'"]');
       await Promise.all([p.waitForURL(target),languageNav.press('Enter')]);
       assert.equal(await p.locator('html').getAttribute('lang'),next);
@@ -72,9 +89,9 @@ try{
       assert.equal(await p.locator(':focus').getAttribute('href'),green);
       await Promise.all([p.waitForURL(green),p.keyboard.press('Enter')]);
       assert.equal(await p.locator('html').getAttribute('lang'),next);
-      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===green)));
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===green||url===networkTarget)));
       assert.deepEqual(errors,[]);
-      console.log(lang,width,'ok, same-language Green destination',next);
+      console.log(lang,width,'ok, same-language Network and Green destinations',next);
     }finally{await p.close();}
   }
 }finally{await browser.close();}
