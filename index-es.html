@@ -29,6 +29,12 @@
 <p class="muted" id="model-note">Estimación ilustrativa, no es un presupuesto ni una medición. El modelo supone ahorros del 12%, 9% y 4% en la factura, una reducción del consumo del 25% y 0,4 kg de CO₂ por kWh. El ahorro real y las emisiones de la red varían.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analizar</button>
 <div id="out" role="status" aria-atomic="true"></div>
+<section aria-labelledby="energy-overlap-example">
+<h2 id="energy-overlap-example" tabindex="-1">Ejemplo ficticio: contabilice los ahorros compartidos una sola vez</h2>
+<p data-overlap-context>Supongamos que una instalación consume 150.000 kWh en un mes de referencia comparable. Se estima que los ajustes de refrigeración ahorran 12.000 kWh y los cambios de horarios, 9.000 kWh, pero ambas estimaciones incluyen los mismos 3.000 kWh de refrigeración evitada durante las horas de inactividad.</p>
+<p data-overlap-formula>12.000 + 9.000 − 3.000 = 18.000 kWh/mes sin duplicidades; 18.000 ÷ 150.000 = 12% de la referencia, no 21.000 kWh.</p>
+<p data-overlap-limit>Es una estimación ficticia independiente, no el supuesto fijo del 25% de la calculadora ni un ahorro medido. Compare períodos equivalentes de medición, horarios de funcionamiento, ocupación y clima, y documente el solapamiento antes de comunicar un resultado verificado. Los ahorros de costes y CO₂ requieren pruebas sobre la tarifa y la red eléctrica aplicables.</p>
+</section>
 </main>
 <footer>
 <h2>Herramientas relacionadas</h2>

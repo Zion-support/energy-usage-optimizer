@@ -21,7 +21,11 @@
     "green": "Compare illustrative cloud-region emissions",
     "tools": "Related tools",
     "month": "{value}/month",
-    "carbonMonth": "{value} t CO₂/month"
+    "carbonMonth": "{value} t CO₂/month",
+    "overlapTitle": "Fictional example: count shared savings only once",
+    "overlapContext": "Suppose a facility uses 150,000 kWh in a comparable baseline month. Cooling adjustments are estimated to save 12,000 kWh and scheduling changes 9,000 kWh, but both estimates include the same 3,000 kWh of avoided cooling during idle hours.",
+    "overlapFormula": "12,000 + 9,000 − 3,000 = 18,000 distinct kWh/month; 18,000 ÷ 150,000 = 12% of the baseline, not 21,000 kWh.",
+    "overlapLimit": "This is a separate fictional estimate, not the calculator’s fixed 25% assumption or measured savings. Compare matched meter periods, operating hours, occupancy and weather, and document overlap before reporting a verified result. Cost and CO₂ savings require applicable tariff and grid evidence."
   },
   "pt-BR": {
     "title": "Otimizador do consumo de energia",
@@ -45,7 +49,11 @@
     "green": "Comparar emissões ilustrativas de regiões da nuvem",
     "tools": "Ferramentas relacionadas",
     "month": "{value}/mês",
-    "carbonMonth": "{value} t de CO₂/mês"
+    "carbonMonth": "{value} t de CO₂/mês",
+    "overlapTitle": "Exemplo fictício: conte economias compartilhadas apenas uma vez",
+    "overlapContext": "Suponha que uma instalação consuma 150.000 kWh em um mês de referência comparável. Estima-se que ajustes na refrigeração economizem 12.000 kWh e mudanças de horários, 9.000 kWh, mas as duas estimativas incluem os mesmos 3.000 kWh de refrigeração evitada durante períodos de inatividade.",
+    "overlapFormula": "12.000 + 9.000 − 3.000 = 18.000 kWh/mês sem duplicidade; 18.000 ÷ 150.000 = 12% da referência, não 21.000 kWh.",
+    "overlapLimit": "Esta é uma estimativa fictícia separada, não a premissa fixa de 25% da calculadora nem uma economia medida. Compare períodos equivalentes de medição, horários de operação, ocupação e clima, e documente a sobreposição antes de informar um resultado verificado. As economias de custo e CO₂ exigem evidências da tarifa e da rede elétrica aplicáveis."
   },
   "es": {
     "title": "Optimizador del consumo de energía",
@@ -69,7 +77,11 @@
     "green": "Comparar emisiones ilustrativas de regiones en la nube",
     "tools": "Herramientas relacionadas",
     "month": "{value}/mes",
-    "carbonMonth": "{value} t de CO₂/mes"
+    "carbonMonth": "{value} t de CO₂/mes",
+    "overlapTitle": "Ejemplo ficticio: contabilice los ahorros compartidos una sola vez",
+    "overlapContext": "Supongamos que una instalación consume 150.000 kWh en un mes de referencia comparable. Se estima que los ajustes de refrigeración ahorran 12.000 kWh y los cambios de horarios, 9.000 kWh, pero ambas estimaciones incluyen los mismos 3.000 kWh de refrigeración evitada durante las horas de inactividad.",
+    "overlapFormula": "12.000 + 9.000 − 3.000 = 18.000 kWh/mes sin duplicidades; 18.000 ÷ 150.000 = 12% de la referencia, no 21.000 kWh.",
+    "overlapLimit": "Es una estimación ficticia independiente, no el supuesto fijo del 25% de la calculadora ni un ahorro medido. Compare períodos equivalentes de medición, horarios de funcionamiento, ocupación y clima, y documente el solapamiento antes de comunicar un resultado verificado. Los ahorros de costes y CO₂ requieren pruebas sobre la tarifa y la red eléctrica aplicables."
   },
   "fr": {
     "title": "Optimiseur de consommation d’énergie",
@@ -93,7 +105,11 @@
     "green": "Comparer les émissions indicatives des régions cloud",
     "tools": "Outils associés",
     "month": "{value}/mois",
-    "carbonMonth": "{value} t de CO₂/mois"
+    "carbonMonth": "{value} t de CO₂/mois",
+    "overlapTitle": "Exemple fictif : ne compter les économies communes qu’une seule fois",
+    "overlapContext": "Supposons qu’un site consomme 150 000 kWh pendant un mois de référence comparable. Les réglages du refroidissement devraient économiser 12 000 kWh et les changements d’horaires 9 000 kWh, mais les deux estimations incluent les mêmes 3 000 kWh de refroidissement évité pendant les périodes d’inactivité.",
+    "overlapFormula": "12 000 + 9 000 − 3 000 = 18 000 kWh/mois sans double comptage ; 18 000 ÷ 150 000 = 12 % de la référence, et non 21 000 kWh.",
+    "overlapLimit": "Cette estimation fictive est distincte de l’hypothèse fixe de 25 % du calculateur et ne représente pas des économies mesurées. Comparez des périodes de mesure équivalentes, les horaires de fonctionnement, l’occupation et la météo, puis documentez le chevauchement avant de communiquer un résultat vérifié. Les économies de coûts et de CO₂ nécessitent des données sur le tarif et le réseau électrique applicables."
   },
   "de": {
     "title": "Optimierer für den Energieverbrauch",
@@ -117,6 +133,10 @@
     "green": "Beispielhafte Emissionen von Cloud-Regionen vergleichen",
     "tools": "Verwandte Werkzeuge",
     "month": "{value}/Monat",
-    "carbonMonth": "{value} t CO₂/Monat"
+    "carbonMonth": "{value} t CO₂/Monat",
+    "overlapTitle": "Fiktives Beispiel: gemeinsame Einsparungen nur einmal zählen",
+    "overlapContext": "Angenommen, ein Standort verbraucht in einem vergleichbaren Referenzmonat 150.000 kWh. Anpassungen der Kühlung sollen 12.000 kWh und Änderungen der Betriebszeiten 9.000 kWh einsparen; beide Schätzungen enthalten jedoch dieselben 3.000 kWh vermiedener Kühlung während Stillstandszeiten.",
+    "overlapFormula": "12.000 + 9.000 − 3.000 = 18.000 kWh/Monat ohne Doppelzählung; 18.000 ÷ 150.000 = 12 % des Referenzverbrauchs, nicht 21.000 kWh.",
+    "overlapLimit": "Dies ist eine separate fiktive Schätzung, weder die feste Annahme von 25 % des Rechners noch eine gemessene Einsparung. Vergleichen Sie gleichwertige Messzeiträume, Betriebszeiten, Belegung und Wetter und dokumentieren Sie Überschneidungen, bevor Sie ein verifiziertes Ergebnis melden. Kosten- und CO₂-Einsparungen erfordern Nachweise zum geltenden Tarif und Stromnetz."
   }
 }
