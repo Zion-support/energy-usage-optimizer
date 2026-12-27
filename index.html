@@ -29,6 +29,12 @@
 <p class="muted" id="model-note">Illustrative estimate only, not a quote or a measurement. The model assumes savings of 12%, 9% and 4% of the bill, a 25% energy reduction and 0.4 kg CO₂ per kWh. Actual savings and grid emissions vary.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analyze</button>
 <div id="out" role="status" aria-atomic="true"></div>
+<section aria-labelledby="energy-overlap-example">
+<h2 id="energy-overlap-example" tabindex="-1">Fictional example: count shared savings only once</h2>
+<p data-overlap-context>Suppose a facility uses 150,000 kWh in a comparable baseline month. Cooling adjustments are estimated to save 12,000 kWh and scheduling changes 9,000 kWh, but both estimates include the same 3,000 kWh of avoided cooling during idle hours.</p>
+<p data-overlap-formula>12,000 + 9,000 − 3,000 = 18,000 distinct kWh/month; 18,000 ÷ 150,000 = 12% of the baseline, not 21,000 kWh.</p>
+<p data-overlap-limit>This is a separate fictional estimate, not the calculator’s fixed 25% assumption or measured savings. Compare matched meter periods, operating hours, occupancy and weather, and document overlap before reporting a verified result. Cost and CO₂ savings require applicable tariff and grid evidence.</p>
+</section>
 </main>
 <footer>
 <h2>Related tools</h2>

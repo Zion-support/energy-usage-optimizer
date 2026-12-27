@@ -37,6 +37,12 @@ ${alt}
 <p class="muted" id="model-note">${t('note')}</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">${t('analyze')}</button>
 <div id="out" role="status" aria-atomic="true"></div>
+<section aria-labelledby="energy-overlap-example">
+<h2 id="energy-overlap-example" tabindex="-1">${t('overlapTitle')}</h2>
+<p data-overlap-context>${t('overlapContext')}</p>
+<p data-overlap-formula>${t('overlapFormula')}</p>
+<p data-overlap-limit>${t('overlapLimit')}</p>
+</section>
 </main>
 <footer>
 <h2>${t('tools')}</h2>

@@ -29,6 +29,12 @@
 <p class="muted" id="model-note">Nur eine beispielhafte Schätzung, kein Angebot und keine Messung. Das Modell nimmt 12 %, 9 % und 4 % Einsparung bei der Rechnung, 25 % weniger Verbrauch und 0,4 kg CO₂ je kWh an. Tatsächliche Einsparungen und Netzstromemissionen können abweichen.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analysieren</button>
 <div id="out" role="status" aria-atomic="true"></div>
+<section aria-labelledby="energy-overlap-example">
+<h2 id="energy-overlap-example" tabindex="-1">Fiktives Beispiel: gemeinsame Einsparungen nur einmal zählen</h2>
+<p data-overlap-context>Angenommen, ein Standort verbraucht in einem vergleichbaren Referenzmonat 150.000 kWh. Anpassungen der Kühlung sollen 12.000 kWh und Änderungen der Betriebszeiten 9.000 kWh einsparen; beide Schätzungen enthalten jedoch dieselben 3.000 kWh vermiedener Kühlung während Stillstandszeiten.</p>
+<p data-overlap-formula>12.000 + 9.000 − 3.000 = 18.000 kWh/Monat ohne Doppelzählung; 18.000 ÷ 150.000 = 12 % des Referenzverbrauchs, nicht 21.000 kWh.</p>
+<p data-overlap-limit>Dies ist eine separate fiktive Schätzung, weder die feste Annahme von 25 % des Rechners noch eine gemessene Einsparung. Vergleichen Sie gleichwertige Messzeiträume, Betriebszeiten, Belegung und Wetter und dokumentieren Sie Überschneidungen, bevor Sie ein verifiziertes Ergebnis melden. Kosten- und CO₂-Einsparungen erfordern Nachweise zum geltenden Tarif und Stromnetz.</p>
+</section>
 </main>
 <footer>
 <h2>Verwandte Werkzeuge</h2>

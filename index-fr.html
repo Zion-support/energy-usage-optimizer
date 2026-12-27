@@ -29,6 +29,12 @@
 <p class="muted" id="model-note">Estimation indicative, sans valeur de devis ni de mesure. Le modèle suppose des économies de 12 %, 9 % et 4 % sur la facture, une baisse de consommation de 25 % et 0,4 kg de CO₂ par kWh. Les économies réelles et les émissions du réseau varient.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analyser</button>
 <div id="out" role="status" aria-atomic="true"></div>
+<section aria-labelledby="energy-overlap-example">
+<h2 id="energy-overlap-example" tabindex="-1">Exemple fictif : ne compter les économies communes qu’une seule fois</h2>
+<p data-overlap-context>Supposons qu’un site consomme 150 000 kWh pendant un mois de référence comparable. Les réglages du refroidissement devraient économiser 12 000 kWh et les changements d’horaires 9 000 kWh, mais les deux estimations incluent les mêmes 3 000 kWh de refroidissement évité pendant les périodes d’inactivité.</p>
+<p data-overlap-formula>12 000 + 9 000 − 3 000 = 18 000 kWh/mois sans double comptage ; 18 000 ÷ 150 000 = 12 % de la référence, et non 21 000 kWh.</p>
+<p data-overlap-limit>Cette estimation fictive est distincte de l’hypothèse fixe de 25 % du calculateur et ne représente pas des économies mesurées. Comparez des périodes de mesure équivalentes, les horaires de fonctionnement, l’occupation et la météo, puis documentez le chevauchement avant de communiquer un résultat vérifié. Les économies de coûts et de CO₂ nécessitent des données sur le tarif et le réseau électrique applicables.</p>
+</section>
 </main>
 <footer>
 <h2>Outils associés</h2>
