@@ -16,6 +16,7 @@ const network=new Map([
   ['de','https://ziontechgroup.com/zion-app-network/home-de.html'],
 ]);
 const related=['https://github.com/Zion-support/energy-usage-optimizer','https://ziontechgroup.com/zion-ai-energy-sentinel/'];
+const budget=lang=>'https://ziontechgroup.com/cloud-budget-guard/'+(lang==='en'?'':(lang==='pt-BR'?'pt':lang)+'/');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE});
 try{
   for(const width of [360,1280]) for(const [i,lang] of langs.entries()){
@@ -29,6 +30,8 @@ try{
       if(networkLang&&req.method()==='GET')return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+networkLang+'"><main><h1>Zion App Network fixture</h1></main></html>'});
       const foreign=langs.find(l=>url===greenHome+basename(l));
       if(foreign&&req.method()==='GET')return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+foreign+'"><main><h1>Green Cloud Picker fixture</h1></main></html>'});
+      const budgetLang=langs.find(l=>url===budget(l));
+      if(budgetLang&&req.method()==='GET'&&req.postData()===null)return route.fulfill({contentType:'text/html;charset=utf-8',body:'<!doctype html><html lang="'+budgetLang+'"><main><h2 id="demo">Budget fixture</h2><table><tbody>'+Array.from({length:5},()=>'<tr><td>1</td><td>2</td></tr>').join('')+'</tbody></table></main></html>'});
       const asset=url.startsWith(home)&&assets.get(url.slice(home.length)||'index.html');
       if(!asset||req.method()!=='GET')return route.abort();
       return route.fulfill({contentType:asset.type+';charset=utf-8',body:asset.body});
@@ -92,13 +95,26 @@ try{
         assert.equal(await result('total'),total(sum,percent));
         assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','0'));
       }
+      for(const [bill,kwh,invalidIds] of [['-20000','150000',['b']],['20000','-150000',['k']],['-1','-1',['b','k']],['9007199254740992','1',['b']],['1e15','1e-310',['b','k']]]){
+        await p.locator('#b').fill(bill);
+        await p.locator('#k').fill(kwh);
+        await p.getByRole('button',{name:x.analyze}).press('Enter');
+        assert.equal(await p.locator('#input-error').innerText(),x.invalid);
+        assert.equal(await p.locator('[data-result]').count(),0);
+        for(const id of ['b','k'])assert.equal(await p.locator('#'+id).getAttribute('aria-invalid'),invalidIds.includes(id)?'true':null);
+      }
+      await p.locator('#b').fill('20000');await p.locator('#k').fill('150000');
+      await p.getByRole('button',{name:x.analyze}).press('Enter');
+      assert.equal(await p.locator('#input-error').count(),0);
+      assert.equal(await p.locator('[aria-invalid=true]').count(),0);
+      assert.equal(await result('total'),total(5000,.25));
       await p.locator('#b').fill('');
       await p.locator('#k').fill('0');
       await p.getByRole('button',{name:x.analyze}).press('Enter');
       assert.equal(await result('rate'),'—');
       assert.equal(await p.locator('#zero-note').innerText(),x.missing);
       assert.equal(await p.locator('html').evaluate(e=>e.scrollWidth<=e.clientWidth),true);
-      assert.deepEqual(await p.locator('footer a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[network.get(lang),...related,greenHome+basename(lang)]);
+      assert.deepEqual(await p.locator('footer a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),[network.get(lang),...related,greenHome+basename(lang),budget(lang)]);
       assert.ok(requests.every(([method,url])=>method==='GET'&&url.startsWith(home)));
       const networkTarget=network.get(lang);
       assert.equal(await p.locator('footer a').first().getAttribute('hreflang'),lang==='en'?null:lang);
@@ -117,7 +133,27 @@ try{
       await Promise.all([p.waitForURL(green),p.keyboard.press('Enter')]);
       assert.equal(await p.locator('html').getAttribute('lang'),next);
       assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===green||url===networkTarget)));
+      await p.goto(home+basename(next));
+      const budgetLink=p.locator('#budget-link');
+      assert.equal(await budgetLink.getAttribute('href'),budget(next));
+      assert.equal(await budgetLink.getAttribute('lang'),next);
+      assert.equal(await budgetLink.getAttribute('hreflang'),next);
+      assert.equal(await budgetLink.getAttribute('aria-describedby'),'budget-note');
+      assert.equal(await p.locator('#budget-note').innerText(),copy[next].budgetNote);
+      await p.locator('#green-link').press('Tab');
+      assert.equal(await p.locator(':focus').getAttribute('id'),'budget-link');
+      await Promise.all([p.waitForURL(budget(next)),p.keyboard.press('Enter')]);
+      assert.equal(await p.locator('html').getAttribute('lang'),next);
+      assert.equal(await p.locator('table tbody tr').count(),5);
+      assert.equal(await p.locator('form,input,select,textarea').count(),0);
+      await p.goBack();
+      assert.equal(p.url(),home+basename(next));
+      assert.equal(await p.locator('#b').inputValue(),'20000');
+      assert.equal(await p.locator('#k').inputValue(),'150000');
+      assert.equal(await p.locator('#out').innerText(),'');
+      assert.ok(requests.every(([method,url])=>method==='GET'&&(url.startsWith(home)||url===green||url===networkTarget||url===budget(next))));
       assert.deepEqual(errors,[]);
+      console.log(lang,width,'negative/out-of-range blocked, valid and blank legacy preserved, native budget GET and Back');
       console.log(lang,width,'ok, same-language Network and Green destinations',next);
     }finally{await p.close();}
   }
