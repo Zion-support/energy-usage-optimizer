@@ -26,7 +26,7 @@
 <div><label for="b">Conta mensal de energia (USD)</label><input id="b" type="number" value="20000"></div>
 <div><label for="k">Consumo mensal de energia (kWh)</label><input id="k" type="number" value="150000"></div>
 </div>
-<p class="muted" id="model-note">Estimativa ilustrativa, não é cotação nem medição. O modelo considera economias de 12%, 9% e 4% na conta, redução de 25% no consumo e 0,4 kg de CO₂ por kWh. A economia real e as emissões da rede variam.</p>
+<p class="muted" id="model-note">Estimativa ilustrativa, não é cotação nem medição. O modelo considera economias de 12%, 9% e 4% na conta, redução de 25% no consumo e 0,4 kg de CO₂ por kWh. A economia real e as emissões da rede variam. O custo médio faturado é a conta dividida pelos kWh, não a tarifa marginal de cada kWh evitado. Transferir cargas do horário de pico pode reduzir o valor da conta sem diminuir o total de kWh; os componentes de economia nominal de 25% na conta e a premissa independente de redução de 25% no consumo não comprovam economias reais iguais. Verifique a estrutura tarifária, as cobranças de demanda e o consumo medido.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analisar</button>
 <div id="out" role="status" aria-atomic="true"></div>
 <section aria-labelledby="energy-overlap-example">
@@ -41,5 +41,5 @@
 <p><a href="https://ziontechgroup.com/zion-app-network/home-pt.html" hreflang="pt-BR">← Rede de Apps da Zion</a> · <a href="https://github.com/Zion-support/energy-usage-optimizer">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-energy-sentinel/">Energy Sentinel</a></p>
 <p><a id="green-link" hreflang="pt-BR" href="https://ziontechgroup.com/green-cloud-picker/index-pt-br.html">Comparar emissões ilustrativas de regiões da nuvem</a></p>
 </footer>
-<script id="result-copy" type="application/json">{"results":"Economia mensal estimada","rate":"Tarifa efetiva de energia","peak":"Deslocamento de cargas nos horários de pico","cool":"Otimização de refrigeração e climatização","lighting":"Iluminação e modo de espera","total":"Economia total estimada","carbon":"Redução estimada de CO₂","missing":"O travessão indica que não é possível calcular uma tarifa ou porcentagem com uma entrada igual a zero.","audit":"Auditoria energética completa com sensores de IoT:","month":"{value}/mês","carbonMonth":"{value} t de CO₂/mês"}</script>
+<script id="result-copy" type="application/json">{"results":"Economia mensal estimada","rate":"Custo médio faturado por kWh","peak":"Deslocamento de cargas nos horários de pico","cool":"Otimização de refrigeração e climatização","lighting":"Iluminação e modo de espera","total":"Economia total estimada","carbon":"Redução estimada de CO₂","missing":"O travessão indica que não é possível calcular uma tarifa ou porcentagem com uma entrada igual a zero.","audit":"Auditoria energética completa com sensores de IoT:","month":"{value}/mês","carbonMonth":"{value} t de CO₂/mês"}</script>
 </body></html>

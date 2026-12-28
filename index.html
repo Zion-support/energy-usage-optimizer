@@ -26,7 +26,7 @@
 <div><label for="b">Monthly energy bill (USD)</label><input id="b" type="number" value="20000"></div>
 <div><label for="k">Monthly energy use (kWh)</label><input id="k" type="number" value="150000"></div>
 </div>
-<p class="muted" id="model-note">Illustrative estimate only, not a quote or a measurement. The model assumes savings of 12%, 9% and 4% of the bill, a 25% energy reduction and 0.4 kg CO₂ per kWh. Actual savings and grid emissions vary.</p>
+<p class="muted" id="model-note">Illustrative estimate only, not a quote or a measurement. The model assumes savings of 12%, 9% and 4% of the bill, a 25% energy reduction and 0.4 kg CO₂ per kWh. Actual savings and grid emissions vary. The displayed average billed cost is the bill divided by kWh, not the marginal tariff for a saved kWh. Shifting peak loads can reduce billed costs without reducing total kWh; the nominal 25% bill-savings components and the independent 25% energy-reduction assumption do not establish equal actual savings. Check your tariff schedule, demand charges and metered consumption.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analyze</button>
 <div id="out" role="status" aria-atomic="true"></div>
 <section aria-labelledby="energy-overlap-example">
@@ -41,5 +41,5 @@
 <p><a href="https://ziontechgroup.com/apps/">← Zion App Network</a> · <a href="https://github.com/Zion-support/energy-usage-optimizer">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-energy-sentinel/">Energy Sentinel</a></p>
 <p><a id="green-link" hreflang="en" href="https://ziontechgroup.com/green-cloud-picker/">Compare illustrative cloud-region emissions</a></p>
 </footer>
-<script id="result-copy" type="application/json">{"results":"Estimated monthly savings","rate":"Effective energy rate","peak":"Shifting peak loads","cool":"Optimizing cooling and HVAC","lighting":"Lighting and standby","total":"Total estimated savings","carbon":"Estimated CO₂ reduction","missing":"An em dash means that a rate or percentage cannot be calculated with a zero input.","audit":"Full energy audit with IoT sensors:","month":"{value}/month","carbonMonth":"{value} t CO₂/month"}</script>
+<script id="result-copy" type="application/json">{"results":"Estimated monthly savings","rate":"Average billed cost per kWh","peak":"Shifting peak loads","cool":"Optimizing cooling and HVAC","lighting":"Lighting and standby","total":"Total estimated savings","carbon":"Estimated CO₂ reduction","missing":"An em dash means that a rate or percentage cannot be calculated with a zero input.","audit":"Full energy audit with IoT sensors:","month":"{value}/month","carbonMonth":"{value} t CO₂/month"}</script>
 </body></html>

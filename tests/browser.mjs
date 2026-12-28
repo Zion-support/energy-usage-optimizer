@@ -72,6 +72,8 @@ try{
       const money=(value,digits=0)=>new Intl.NumberFormat(lang,{style:'currency',currency:'USD',currencyDisplay:'code',minimumFractionDigits:digits,maximumFractionDigits:digits}).format(value);
       const total=(value,percent)=>x.month.replace('{value}',money(value))+' ('+new Intl.NumberFormat(lang,{style:'percent'}).format(percent)+')';
       assert.equal(await result('rate'),money(.133,3)+'/kWh');
+      assert.equal(await p.locator('[data-result=rate]').evaluate(e=>e.previousElementSibling.textContent),x.rate);
+      assert.equal(await p.locator('#analyze').getAttribute('aria-describedby'),'model-note');
       assert.equal(await result('total'),total(5000,.25));
       assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','15'));
       await p.locator('#b').fill('1234');

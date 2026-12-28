@@ -45,3 +45,67 @@ test('Fictional shared-meter overlap is static, distinct from the fixed 25% mode
     assert.doesNotMatch(section,/<(?:a|form|input|script|iframe|button|select|textarea)\b/i,file);
   }
 });
+
+
+test('Average billed cost and independent energy assumption are disclosed in every locale',()=>{
+  const fragments={
+  "en": [
+    "bill divided by kWh",
+    "not the marginal tariff",
+    "without reducing total kWh",
+    "independent 25% energy-reduction",
+    "demand charges",
+    "metered consumption"
+  ],
+  "pt-BR": [
+    "conta dividida pelos kWh",
+    "não a tarifa marginal",
+    "sem diminuir o total de kWh",
+    "premissa independente de redução de 25%",
+    "cobranças de demanda",
+    "consumo medido"
+  ],
+  "es": [
+    "factura dividida por los kWh",
+    "no la tarifa marginal",
+    "sin disminuir el total de kWh",
+    "supuesto independiente de un 25%",
+    "cargos por demanda",
+    "consumo medido"
+  ],
+  "fr": [
+    "facture divisée par les kWh",
+    "non au tarif marginal",
+    "sans diminuer le nombre total de kWh",
+    "hypothèse indépendante de réduction de 25 %",
+    "frais de puissance",
+    "consommation mesurée"
+  ],
+  "de": [
+    "Rechnung geteilt durch die kWh",
+    "nicht aus dem Grenzpreis",
+    "ohne die Gesamt-kWh zu verringern",
+    "unabhängige Annahme von 25 %",
+    "Leistungspreise",
+    "gemessenen Verbrauch"
+  ]
+};
+  const labels={
+  "en": "Average billed cost per kWh",
+  "pt-BR": "Custo médio faturado por kWh",
+  "es": "Coste medio facturado por kWh",
+  "fr": "Coût moyen facturé par kWh",
+  "de": "Durchschnittliche abgerechnete Kosten je kWh"
+};
+  for(const [lang,words] of Object.entries(fragments)){
+    const file=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const notes=[...html.matchAll(/<p class="muted" id="model-note">([^<]+)<\/p>/g)];
+    assert.equal(notes.length,1,lang);
+    for(const word of words) assert.ok(notes[0][1].includes(word),lang+': '+word);
+    assert.ok(html.indexOf('id="model-note"')<html.indexOf('id="analyze"'),lang);
+    assert.match(html,/<button id="analyze" type="button" aria-controls="out" aria-describedby="model-note"/);
+    const result=JSON.parse(html.match(/<script id="result-copy" type="application\/json">([^<]+)<\/script>/)[1]);
+    assert.equal(result.rate,labels[lang]);
+  }
+});
