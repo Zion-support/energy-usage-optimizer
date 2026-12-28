@@ -26,7 +26,7 @@
 <div><label for="b">Factura mensual de energía (USD)</label><input id="b" type="number" value="20000"></div>
 <div><label for="k">Consumo mensual de energía (kWh)</label><input id="k" type="number" value="150000"></div>
 </div>
-<p class="muted" id="model-note">Estimación ilustrativa, no es un presupuesto ni una medición. El modelo supone ahorros del 12%, 9% y 4% en la factura, una reducción del consumo del 25% y 0,4 kg de CO₂ por kWh. El ahorro real y las emisiones de la red varían.</p>
+<p class="muted" id="model-note">Estimación ilustrativa, no es un presupuesto ni una medición. El modelo supone ahorros del 12%, 9% y 4% en la factura, una reducción del consumo del 25% y 0,4 kg de CO₂ por kWh. El ahorro real y las emisiones de la red varían. El coste medio facturado es la factura dividida por los kWh, no la tarifa marginal de cada kWh evitado. Desplazar las cargas fuera de las horas punta puede reducir el importe facturado sin disminuir el total de kWh; los componentes de ahorro nominal del 25% en la factura y el supuesto independiente de un 25% menos de consumo no demuestran ahorros reales iguales. Compruebe la estructura tarifaria, los cargos por demanda y el consumo medido.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analizar</button>
 <div id="out" role="status" aria-atomic="true"></div>
 <section aria-labelledby="energy-overlap-example">
@@ -41,5 +41,5 @@
 <p><a href="https://ziontechgroup.com/zion-app-network/home-es.html" hreflang="es">← Red de aplicaciones de Zion</a> · <a href="https://github.com/Zion-support/energy-usage-optimizer">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-energy-sentinel/">Energy Sentinel</a></p>
 <p><a id="green-link" hreflang="es" href="https://ziontechgroup.com/green-cloud-picker/index-es.html">Comparar emisiones ilustrativas de regiones en la nube</a></p>
 </footer>
-<script id="result-copy" type="application/json">{"results":"Ahorro mensual estimado","rate":"Tarifa efectiva de energía","peak":"Traslado de cargas fuera de las horas punta","cool":"Optimización de la refrigeración y climatización","lighting":"Iluminación y modo de espera","total":"Ahorro total estimado","carbon":"Reducción estimada de CO₂","missing":"Un guion largo indica que no es posible calcular una tarifa o un porcentaje con una entrada de cero.","audit":"Auditoría energética completa con sensores de IoT:","month":"{value}/mes","carbonMonth":"{value} t de CO₂/mes"}</script>
+<script id="result-copy" type="application/json">{"results":"Ahorro mensual estimado","rate":"Coste medio facturado por kWh","peak":"Traslado de cargas fuera de las horas punta","cool":"Optimización de la refrigeración y climatización","lighting":"Iluminación y modo de espera","total":"Ahorro total estimado","carbon":"Reducción estimada de CO₂","missing":"Un guion largo indica que no es posible calcular una tarifa o un porcentaje con una entrada de cero.","audit":"Auditoría energética completa con sensores de IoT:","month":"{value}/mes","carbonMonth":"{value} t de CO₂/mes"}</script>
 </body></html>
