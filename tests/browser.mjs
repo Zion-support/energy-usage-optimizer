@@ -82,6 +82,16 @@ try{
       assert.equal(await result('rate'),money(.217,3)+'/kWh');
       assert.equal(await result('total'),total(308,.25));
       assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','1'));
+      // The public nominal 25% is not the resulting displayed percentage at small bills.
+      for(const [bill,peak,cool,lighting,sum,percent] of [['10',1,1,0,2,.2],['4',0,0,0,0,0]]){
+        await p.locator('#b').fill(bill);
+        await p.locator('#k').fill('1000');
+        await p.getByRole('button',{name:x.analyze}).press('Enter');
+        for(const [key,value] of Object.entries({peak,cool,lighting}))
+          assert.equal(await result(key),x.month.replace('{value}',money(value)));
+        assert.equal(await result('total'),total(sum,percent));
+        assert.equal(await result('carbon'),x.carbonMonth.replace('{value}','0'));
+      }
       await p.locator('#b').fill('');
       await p.locator('#k').fill('0');
       await p.getByRole('button',{name:x.analyze}).press('Enter');
