@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
-import {calculate} from '../energy.mjs';
+import {calculate,supportedInput} from '../energy.mjs';
 
 function prior(bill,energy){
   const b=+bill,k=+energy;
@@ -129,4 +129,52 @@ test('Bill-savings component and carbon rounding are explicit and remain numeric
     assert.ok(notes[0][1].includes(words),lang);
     assert.match(html,/<button id="analyze" type="button" aria-controls="out" aria-describedby="model-note"/);
   }
+});
+
+const validationContract={
+  "en": [
+    "Use nonnegative bill and consumption values within the calculator’s numeric range. Blank inputs are treated as zero in this illustration, not proof that no bill or consumption exists. Credits or net generation with negative values are outside this model.",
+    "Check the monthly bill and consumption: use nonnegative numbers within the calculator’s range. No estimate was generated.",
+    "Review a separate fictional budget comparison; recorded spending is not estimated savings. Compare the same billing period and included charges. No energy inputs are transferred.",
+    "Review the Cloud Budget Guard example"
+  ],
+  "pt-BR": [
+    "Use valores não negativos para conta e consumo, dentro da faixa numérica da calculadora. Campos vazios são tratados como zero nesta ilustração, não como prova de ausência de conta ou consumo. Créditos ou geração líquida com valores negativos estão fora deste modelo.",
+    "Confira a conta mensal e o consumo: use números não negativos dentro da faixa da calculadora. Nenhuma estimativa foi gerada.",
+    "Revise uma comparação fictícia de orçamento separada; gasto registrado não é economia estimada. Compare o mesmo período de faturamento e as cobranças incluídas. Nenhuma entrada de energia é transferida.",
+    "Veja o exemplo do Cloud Budget Guard"
+  ],
+  "es": [
+    "Utiliza valores no negativos de factura y consumo dentro del intervalo numérico de la calculadora. Los campos vacíos se tratan como cero en esta ilustración, no como prueba de que no haya factura o consumo. Los créditos o la generación neta con valores negativos quedan fuera de este modelo.",
+    "Comprueba la factura mensual y el consumo: utiliza números no negativos dentro del intervalo de la calculadora. No se generó ninguna estimación.",
+    "Revisa una comparación ficticia de presupuesto independiente; el gasto registrado no es el ahorro estimado. Compara el mismo periodo de facturación y los cargos incluidos. No se transfieren datos de energía.",
+    "Consulta el ejemplo de Cloud Budget Guard"
+  ],
+  "fr": [
+    "Utilisez des valeurs de facture et de consommation positives ou nulles, dans la plage numérique du calculateur. Les champs vides valent zéro dans cette illustration, sans prouver l’absence de facture ou de consommation. Les crédits ou la production nette avec des valeurs négatives sont hors du modèle.",
+    "Vérifiez la facture mensuelle et la consommation : utilisez des nombres positifs ou nuls dans la plage du calculateur. Aucune estimation n’a été générée.",
+    "Examinez une comparaison budgétaire fictive distincte ; les dépenses enregistrées ne sont pas les économies estimées. Comparez la même période de facturation et les frais inclus. Aucune donnée d’énergie n’est transférée.",
+    "Voir l’exemple Cloud Budget Guard"
+  ],
+  "de": [
+    "Verwenden Sie nicht negative Werte für Rechnung und Verbrauch innerhalb des Zahlenbereichs des Rechners. Leere Eingaben werden in diesem Beispiel als null behandelt; sie belegen nicht, dass keine Rechnung oder kein Verbrauch vorliegt. Gutschriften oder Nettoerzeugung mit negativen Werten liegen außerhalb dieses Modells.",
+    "Prüfen Sie Monatsrechnung und Verbrauch: Verwenden Sie nicht negative Zahlen innerhalb des Rechenbereichs. Es wurde keine Schätzung erstellt.",
+    "Prüfen Sie einen separaten fiktiven Budgetvergleich; erfasste Ausgaben sind keine geschätzten Einsparungen. Vergleichen Sie denselben Abrechnungszeitraum und enthaltene Gebühren. Es werden keine Energieeingaben übertragen.",
+    "Das Beispiel Cloud Budget Guard ansehen"
+  ]
+};
+test('nonnegative finite input boundary and five localized guard and native budget contracts',()=>{
+ for(const v of ['','0','1','99.5','999999999',String(Number.MAX_SAFE_INTEGER)])assert.equal(supportedInput(v),true,v);
+ for(const v of ['-1','-0.01','Infinity','NaN','1e309',String(Number.MAX_SAFE_INTEGER+1)])assert.equal(supportedInput(v),false,v);
+ assert.equal(supportedInput('',true),false);
+ for(const [lang,[note,invalid,budgetNote,budgetLink]] of Object.entries(validationContract)){
+   const file=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+   const h=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+   const target='https://ziontechgroup.com/cloud-budget-guard/'+(lang==='en'?'':(lang==='pt-BR'?'pt':lang)+'/');
+   assert.ok(h.includes(note),lang);
+   assert.equal(JSON.parse(h.match(/<script id="result-copy" type="application\/json">([^<]+)<\/script>/)[1]).invalid,invalid,lang);
+   assert.ok(h.includes('<p id="budget-note">'+budgetNote+'</p>'),lang);
+   assert.ok(h.includes('<a id="budget-link" lang="'+lang+'" hreflang="'+lang+'" href="'+target+'" aria-describedby="budget-note">'+budgetLink+'</a>'),lang);
+   assert.equal((h.match(/<a\b/g)||[]).length,10,lang);
+ }
 });
