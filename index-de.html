@@ -26,7 +26,7 @@
 <div><label for="b">Monatliche Energierechnung (USD)</label><input id="b" type="number" value="20000"></div>
 <div><label for="k">Monatlicher Energieverbrauch (kWh)</label><input id="k" type="number" value="150000"></div>
 </div>
-<p class="muted" id="model-note">Nur eine beispielhafte Schätzung, kein Angebot und keine Messung. Das Modell nimmt 12 %, 9 % und 4 % Einsparung bei der Rechnung, 25 % weniger Verbrauch und 0,4 kg CO₂ je kWh an. Tatsächliche Einsparungen und Netzstromemissionen können abweichen.</p>
+<p class="muted" id="model-note">Nur eine beispielhafte Schätzung, kein Angebot und keine Messung. Das Modell nimmt 12 %, 9 % und 4 % Einsparung bei der Rechnung, 25 % weniger Verbrauch und 0,4 kg CO₂ je kWh an. Tatsächliche Einsparungen und Netzstromemissionen können abweichen. Die durchschnittlichen abgerechneten Kosten ergeben sich aus der Rechnung geteilt durch die kWh, nicht aus dem Grenzpreis jeder vermiedenen kWh. Das Verlagern von Lastspitzen kann die Kosten senken, ohne die Gesamt-kWh zu verringern; die nominalen Einsparkomponenten von 25 % der Rechnung und die unabhängige Annahme von 25 % weniger Verbrauch belegen keine gleich hohen tatsächlichen Einsparungen. Prüfen Sie die Tarifstruktur, Leistungspreise und den gemessenen Verbrauch.</p>
 <button id="analyze" type="button" aria-controls="out" aria-describedby="model-note">Analysieren</button>
 <div id="out" role="status" aria-atomic="true"></div>
 <section aria-labelledby="energy-overlap-example">
@@ -41,5 +41,5 @@
 <p><a href="https://ziontechgroup.com/zion-app-network/home-de.html" hreflang="de">← Zion-App-Netzwerk</a> · <a href="https://github.com/Zion-support/energy-usage-optimizer">GitHub</a> · <a href="https://ziontechgroup.com/zion-ai-energy-sentinel/">Energy Sentinel</a></p>
 <p><a id="green-link" hreflang="de" href="https://ziontechgroup.com/green-cloud-picker/index-de.html">Beispielhafte Emissionen von Cloud-Regionen vergleichen</a></p>
 </footer>
-<script id="result-copy" type="application/json">{"results":"Geschätzte monatliche Einsparungen","rate":"Effektiver Energiepreis","peak":"Verlagerung von Lastspitzen","cool":"Optimierung von Kühlung und Klimatisierung","lighting":"Beleuchtung und Standby","total":"Geschätzte Gesamteinsparungen","carbon":"Geschätzte CO₂-Minderung","missing":"Ein Gedankenstrich zeigt an, dass bei einer Eingabe von null kein Preis oder Prozentsatz berechnet werden kann.","audit":"Umfassendes Energieaudit mit IoT-Sensoren:","month":"{value}/Monat","carbonMonth":"{value} t CO₂/Monat"}</script>
+<script id="result-copy" type="application/json">{"results":"Geschätzte monatliche Einsparungen","rate":"Durchschnittliche abgerechnete Kosten je kWh","peak":"Verlagerung von Lastspitzen","cool":"Optimierung von Kühlung und Klimatisierung","lighting":"Beleuchtung und Standby","total":"Geschätzte Gesamteinsparungen","carbon":"Geschätzte CO₂-Minderung","missing":"Ein Gedankenstrich zeigt an, dass bei einer Eingabe von null kein Preis oder Prozentsatz berechnet werden kann.","audit":"Umfassendes Energieaudit mit IoT-Sensoren:","month":"{value}/Monat","carbonMonth":"{value} t CO₂/Monat"}</script>
 </body></html>
