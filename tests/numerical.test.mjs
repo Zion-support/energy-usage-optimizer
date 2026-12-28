@@ -109,3 +109,24 @@ test('Average billed cost and independent energy assumption are disclosed in eve
     assert.equal(result.rate,labels[lang]);
   }
 });
+
+test('Bill-savings component and carbon rounding are explicit and remain numerically unchanged in five locales',()=>{
+  assert.deepEqual(calculate('10','1000'),{rate:.01,peak:1,cool:1,lighting:0,total:2,percent:20,carbon:0});
+  assert.deepEqual(calculate('4','1000'),{rate:.004,peak:0,cool:0,lighting:0,total:0,percent:0,carbon:0});
+  assert.equal(calculate('10','5000').carbon,1);
+  const expected={
+  "en": "Each bill-saving component is rounded to whole USD before summing; the displayed percentage is the rounded total divided by the bill, then rounded to a whole percent. A fictional USD 10 bill gives USD 1 + 1 + 0 = USD 2 (20%), not 25%. CO₂ reduction is independently rounded to whole tonnes.",
+  "pt-BR": "Cada componente de economia na conta é arredondado para dólares inteiros (USD) antes da soma; a porcentagem exibida é o total arredondado dividido pela conta, depois arredondado para um percentual inteiro. Uma conta fictícia de USD 10 resulta em USD 1 + 1 + 0 = USD 2 (20%), não 25%. A redução de CO₂ é arredondada separadamente para toneladas inteiras.",
+  "es": "Cada componente de ahorro en la factura se redondea a dólares enteros (USD) antes de sumarlos; el porcentaje mostrado es el total redondeado dividido por la factura y luego redondeado a un porcentaje entero. Una factura ficticia de USD 10 da USD 1 + 1 + 0 = USD 2 (20%), no 25%. La reducción de CO₂ se redondea por separado a toneladas enteras.",
+  "fr": "Chaque composante d’économie sur la facture est arrondie au dollar entier (USD) avant addition ; le pourcentage affiché correspond au total arrondi divisé par la facture, puis arrondi au pourcentage entier. Une facture fictive de 10 USD donne 1 + 1 + 0 = 2 USD (20 %), et non 25 %. La réduction de CO₂ est arrondie séparément à la tonne entière.",
+  "de": "Jede Einsparkomponente der Rechnung wird vor dem Addieren auf ganze US-Dollar gerundet; der angezeigte Prozentsatz ergibt sich aus der gerundeten Summe geteilt durch die Rechnung und wird auf einen ganzen Prozentwert gerundet. Eine fiktive Rechnung von 10 USD ergibt 1 + 1 + 0 = 2 USD (20 %), nicht 25 %. Die CO₂-Minderung wird separat auf ganze Tonnen gerundet."
+};
+  for(const [lang,words] of Object.entries(expected)){
+    const file=lang==='en'?'index.html':'index-'+lang.toLowerCase()+'.html';
+    const html=readFileSync(new URL('../'+file,import.meta.url),'utf8');
+    const notes=[...html.matchAll(/<p class="muted" id="model-note">([^<]+)<\/p>/g)];
+    assert.equal(notes.length,1,lang);
+    assert.ok(notes[0][1].includes(words),lang);
+    assert.match(html,/<button id="analyze" type="button" aria-controls="out" aria-describedby="model-note"/);
+  }
+});
